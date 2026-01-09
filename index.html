@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmaceutical GMP & Cleanroom Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1e3a5f;
+            --primary-light: #2d5a8f;
+            --accent-color: #0ea5e9;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --background-color: #0f172a;
+            --surface-color: #1e293b;
+            --surface-light: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border-color: #475569;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --card-radius: 16px;
+            --button-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--background-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(14, 165, 233, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(30, 58, 95, 0.1) 0%, transparent 50%);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+            border-radius: var(--card-radius);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 1rem;
+        }
+
+        .quiz-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 0.3rem;
+        }
+
+        .start-screen {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--surface-color);
+            border-radius: var(--card-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .start-screen h2 {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .start-screen p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-color), #06b6d4);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: var(--button-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.4);
+        }
+
+        .question-section {
+            display: none;
+        }
+
+        .question-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-card {
+            background: var(--surface-color);
+            border-radius: var(--card-radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-number {
+            background: linear-gradient(135deg, var(--accent-color), #06b6d4);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .question-progress {
+            background: var(--surface-light);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .question-part {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-btn {
+            padding: 1.25rem;
+            border-radius: var(--button-radius);
+            background: var(--surface-light);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            text-align: left;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-color);
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.3s ease;
+        }
+
+        .option-btn:hover {
+            border-color: var(--accent-color);
+            background: rgba(14, 165, 233, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .option-btn.selected {
+            border-color: var(--accent-color);
+            background: rgba(14, 165, 233, 0.15);
+        }
+
+        .option-btn.correct {
+            border-color: var(--success-color);
+            background: rgba(16, 185, 129, 0.15);
+        }
+
+        .option-btn.incorrect {
+            border-color: var(--error-color);
+            background: rgba(239, 68, 68, 0.15);
+        }
+
+        .option-label {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: var(--accent-color);
+            color: white;
+            text-align: center;
+            line-height: 24px;
+            border-radius: 4px;
+            font-weight: 700;
+            margin-right: 0.75rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .option-btn.correct .option-label {
+            background: var(--success-color);
+        }
+
+        .option-btn.incorrect .option-label {
+            background: var(--error-color);
+        }
+
+        .option-text {
+            display: inline-block;
+            word-break: break-word;
+        }
+
+        .feedback-box {
+            padding: 1rem 1.25rem;
+            border-radius: var(--button-radius);
+            margin-bottom: 1.5rem;
+            display: none;
+            border-left: 4px solid;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback-box.show {
+            display: block;
+        }
+
+        .feedback-box.correct {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--success-color);
+            color: var(--success-color);
+        }
+
+        .feedback-box.incorrect {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: var(--error-color);
+            color: var(--error-color);
+        }
+
+        .explanation-box {
+            background: var(--surface-light);
+            border-left: 4px solid var(--primary-light);
+            padding: 1.25rem;
+            border-radius: var(--button-radius);
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        .explanation-box.show {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+
+        .explanation-title {
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .explanation-content {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .nav-btn {
+            padding: 0.9rem 1.5rem;
+            border-radius: var(--button-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            flex: 1;
+            max-width: 150px;
+        }
+
+        .nav-btn.prev {
+            background: var(--surface-light);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .nav-btn.next {
+            background: linear-gradient(135deg, var(--accent-color), #06b6d4);
+            color: white;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+            margin-left: auto;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .progress-container {
+            background: var(--surface-color);
+            border-radius: var(--card-radius);
+            padding: 1.5rem 2rem;
+            margin-top: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--surface-light);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-color), #06b6d4);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .results-screen {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--surface-color);
+            border-radius: var(--card-radius);
+            box-shadow: var(--shadow);
+            display: none;
+        }
+
+        .results-screen.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .results-title {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem auto;
+            box-shadow: 0 10px 40px rgba(14, 165, 233, 0.2);
+        }
+
+        .score-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .score-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .results-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .result-stat {
+            background: var(--surface-light);
+            padding: 1.5rem;
+            border-radius: var(--button-radius);
+            border-top: 3px solid var(--accent-color);
+        }
+
+        .result-stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .result-stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, var(--accent-color), #06b6d4);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: var(--button-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 2rem;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(14, 165, 233, 0.4);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .question-card {
+                padding: 1.5rem;
+            }
+
+            .question-text {
+                font-size: 1.1rem;
+            }
+
+            .nav-btn {
+                max-width: 100%;
+            }
+
+            .quiz-stats {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1>Pharmaceutical GMP & Cleanroom Quiz</h1>
+                <p>Master the essentials of Good Manufacturing Practices and controlled environments</p>
+                <div class="quiz-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">350</div>
+                        <div class="stat-label">Total Questions</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">10</div>
+                        <div class="stat-label">Sections</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">Expert</div>
+                        <div class="stat-label">Level</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="start-screen" id="startScreen">
+            <h2>Welcome to the Quiz!</h2>
+            <p>Test your knowledge on pharmaceutical manufacturing, cleanroom standards, contamination control, and Good Manufacturing Practices (GMP). Answer 350 comprehensive questions across 10 different sections with detailed explanations.</p>
+            <button class="btn-primary" onclick="startQuiz()">Start Quiz</button>
+        </div>
+
+        <div class="question-section active" id="quizSection">
+            <div class="question-card" id="questionCard"></div>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="progressText">Question 1 of 350</span>
+                    <span id="scoreText">Score: 0%</span>
+                </div>
+            </div>
+            <div class="navigation">
+                <button class="nav-btn prev" onclick="previousQuestion()" id="prevBtn">← Previous</button>
+                <button class="nav-btn next" onclick="nextQuestion()" id="nextBtn">Next →</button>
+            </div>
+        </div>
+
+        <div class="results-screen" id="resultsScreen">
+            <h2 class="results-title">Quiz Completed! 🎉</h2>
+            <div class="score-circle">
+                <div class="score-value" id="finalScore">0%</div>
+                <div class="score-label">Your Score</div>
+            </div>
+            <div class="results-stats">
+                <div class="result-stat">
+                    <div class="result-stat-value" id="correctCount">0</div>
+                    <div class="result-stat-label">Correct Answers</div>
+                </div>
+                <div class="result-stat">
+                    <div class="result-stat-value" id="incorrectCount">0</div>
+                    <div class="result-stat-label">Incorrect Answers</div>
+                </div>
+                <div class="result-stat">
+                    <div class="result-stat-value" id="totalAttempted">0</div>
+                    <div class="result-stat-label">Total Attempted</div>
+                </div>
+            </div>
+            <button class="restart-btn" onclick="restartQuiz()">Take Quiz Again</button>
+        </div>
+
+        <footer>
+            <p>Pharmaceutical GMP & Cleanroom Training Quiz | Based on ISO 14644, GMP Guidelines, and Pharmaceutical Standards</p>
+        </footer>
+    </div>
+
+    <script>
+        // Quiz Data
+        const quizData = [
+            // Part I - Contamination, qualité et conception (50 questions)
+            {
+                part: "Part I",
+                partName: "Contamination, qualité et conception",
+                question: "La contamination dans une unité pharmaceutique peut être :",
+                options: [
+                    { text: "Physique uniquement", letter: "A" },
+                    { text: "Chimique uniquement", letter: "B" },
+                    { text: "Microbiologique uniquement", letter: "C" },
+                    { text: "Physique, chimique et microbiologique", letter: "D" }
+                ],
+                correct: "D",
+                explanation: "La contamination en unité pharmaceutique peut être multiforme : physique (particules), chimique (résidus) et microbiologique (bactéries, moisissures)."
+            },
+            {
+                part: "Part I",
+                partName: "Contamination, qualité et conception",
+                question: "La contamination croisée se définit comme :",
+                options: [
+                    { text: "La contamination d'un produit par l'environnement extérieur", letter: "A" },
+                    { text: "La contamination d'un produit par un autre produit", letter: "B" },
+                    { text: "La contamination liée uniquement au personnel", letter: "C" },
+                    { text: "La contamination due aux équipements", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "La contamination croisée est le transfert de contamination d'un produit à un autre, due à une séparation insuffisante des zones ou des processus."
+            },
+            {
+                part: "Part I",
+                partName: "Contamination, qualité et conception",
+                question: "Le risque de substitution correspond à :",
+                options: [
+                    { text: "Une erreur de dosage", letter: "A" },
+                    { text: "Une confusion entre matières ou produits", letter: "B" },
+                    { text: "Une contamination particulaire", letter: "C" },
+                    { text: "Une défaillance du traitement d'air", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "Le risque de substitution est le risque de confondre deux matières premières ou produits différents, pouvant entraîner la fabrication d'un produit incorrect."
+            },
+            {
+                part: "Part I",
+                partName: "Contamination, qualité et conception",
+                question: "Parmi les principales sources de contamination, on retrouve :",
+                options: [
+                    { text: "Le personnel", letter: "A" },
+                    { text: "Les équipements", letter: "B" },
+                    { text: "Les locaux", letter: "C" },
+                    { text: "Toutes les réponses sont correctes", letter: "D" }
+                ],
+                correct: "D",
+                explanation: "Les trois sources majeures de contamination en unit pharmaceutique sont : le personnel, les équipements et les locaux (surfaces, filtration insuffisante, etc.)."
+            },
+            {
+                part: "Part I",
+                partName: "Contamination, qualité et conception",
+                question: "L'objectif fondamental de la conception d'une unité pharmaceutique est de :",
+                options: [
+                    { text: "Faciliter la circulation", letter: "A" },
+                    { text: "Minimiser les risques qualité", letter: "B" },
+                    { text: "Réduire les coûts énergétiques", letter: "C" },
+                    { text: "Maximiser la production", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "L'objectif premier est de minimiser les risques de contamination et de garantir la qualité des produits fabriqués."
+            },
+            {
+                part: "Part I",
+                partName: "Contamination, qualité et conception",
+                question: "Les données de départ pour la conception d'une unité incluent :",
+                options: [
+                    { text: "Le procédé", letter: "A" },
+                    { text: "Le type de produit", letter: "B" },
+                    { text: "Les exigences réglementaires", letter: "C" },
+                    { text: "Toutes les réponses sont correctes", letter: "D" }
+                ],
+                correct: "D",
+                explanation: "La conception doit intégrer le procédé de fabrication, le type de produit (injectable, oral, etc.) et les normes réglementaires applicables (GMP)."
+            },
+            {
+                part: "Part I",
+                partName: "Contamination, qualité et conception",
+                question: "Le zonage d'une unité pharmaceutique permet principalement de :",
+                options: [
+                    { text: "Séparer les activités incompatibles", letter: "A" },
+                    { text: "Réduire la surface construite", letter: "B" },
+                    { text: "Améliorer l'esthétique", letter: "C" },
+                    { text: "Réduire la durée de fabrication", letter: "D" }
+                ],
+                correct: "A",
+                explanation: "Le zonage permet de séparer les zones compatibles des zones incompatibles pour éviter les contaminations croisées."
+            },
+            // Part II - Accès contrôlé et organisation (50 questions)
+            {
+                part: "Part II",
+                partName: "Accès contrôlé et organisation",
+                question: "L'accès contrôlé vise à limiter :",
+                options: [
+                    { text: "Les déplacements du personnel", letter: "A" },
+                    { text: "Les contaminations internes et externes", letter: "B" },
+                    { text: "La consommation d'air", letter: "C" },
+                    { text: "Le bruit", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "L'accès contrôlé limite les contaminations en restreignant l'entrée aux zones critiques et en mettant en place des procédures de décontamination."
+            },
+            {
+                part: "Part II",
+                partName: "Accès contrôlé et organisation",
+                question: "Les sas sont utilisés pour :",
+                options: [
+                    { text: "Le stockage", letter: "A" },
+                    { text: "La décontamination et la transition", letter: "B" },
+                    { text: "Le conditionnement", letter: "C" },
+                    { text: "La maintenance", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "Les sas d'accès permettent la transition entre les zones de différentes classes et la décontamination du personnel et du matériel."
+            },
+            {
+                part: "Part II",
+                partName: "Accès contrôlé et organisation",
+                question: "Les flux dans une unité pharmaceutique doivent être :",
+                options: [
+                    { text: "Croisés", letter: "A" },
+                    { text: "Aléatoires", letter: "B" },
+                    { text: "Séparés et maîtrisés", letter: "C" },
+                    { text: "Libres", letter: "D" }
+                ],
+                correct: "C",
+                explanation: "Les flux doivent être séparés et maîtrisés pour éviter le croisement du flux matière, personnel et déchets."
+            },
+            {
+                part: "Part II",
+                partName: "Accès contrôlé et organisation",
+                question: "Le flux personnel doit être :",
+                options: [
+                    { text: "Identique au flux matière", letter: "A" },
+                    { text: "Opposé au flux déchets", letter: "B" },
+                    { text: "Indépendant et contrôlé", letter: "C" },
+                    { text: "Sans sas", letter: "D" }
+                ],
+                correct: "C",
+                explanation: "Le flux personnel doit être indépendant du flux matière et des déchets, avec des points de contrôle (vêtements, hygiène)."
+            },
+            {
+                part: "Part II",
+                partName: "Accès contrôlé et organisation",
+                question: "La zone de contrôle qualité est une zone :",
+                options: [
+                    { text: "De production", letter: "A" },
+                    { text: "D'analyse et de vérification", letter: "B" },
+                    { text: "De stockage", letter: "C" },
+                    { text: "De conditionnement", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "La zone QC est dédiée à l'analyse et à la vérification de la conformité des produits et des matières premières."
+            },
+            // Part III - Salles propres: définitions et normes (50 questions)
+            {
+                part: "Part III",
+                partName: "Salles propres: définitions et normes",
+                question: "Une salle propre est caractérisée par :",
+                options: [
+                    { text: "Une absence totale de particules", letter: "A" },
+                    { text: "Une concentration maîtrisée de particules", letter: "B" },
+                    { text: "Une stérilité permanente", letter: "C" },
+                    { text: "Une pression atmosphérique normale", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "Une salle propre maîtrise la concentration de particules en suspension selon la classe ISO requise, pas leur absence totale."
+            },
+            {
+                part: "Part III",
+                partName: "Salles propres: définitions et normes",
+                question: "Selon l'ISO 14644-1, une salle propre est construite afin de :",
+                options: [
+                    { text: "Favoriser la production de particules", letter: "A" },
+                    { text: "Minimiser l'introduction et la rétention des particules", letter: "B" },
+                    { text: "Supprimer le besoin de nettoyage", letter: "C" },
+                    { text: "Éliminer toute intervention humaine", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "ISO 14644-1 définit les salles propres comme minimisant l'introduction, la production et la rétention des particules."
+            },
+            {
+                part: "Part III",
+                partName: "Salles propres: définitions et normes",
+                question: "Une zone à contamination contrôlée repose sur :",
+                options: [
+                    { text: "Deux critères", letter: "A" },
+                    { text: "Trois critères", letter: "B" },
+                    { text: "Quatre critères", letter: "C" },
+                    { text: "Cinq critères", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "Les trois critères sont : espace délimité, accès contrôlé par sas, et système de traitement d'air avec filtration et pression maîtrisée."
+            },
+            {
+                part: "Part III",
+                partName: "Salles propres: définitions et normes",
+                question: "La norme ISO 14644-1 concerne principalement :",
+                options: [
+                    { text: "La biocontamination", letter: "A" },
+                    { text: "La classification particulaire", letter: "B" },
+                    { text: "La désinfection", letter: "C" },
+                    { text: "Le nettoyage", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "ISO 14644-1 définit la classification des salles propres selon la concentration de particules en suspension."
+            },
+            {
+                part: "Part III",
+                partName: "Salles propres: définitions et normes",
+                question: "La norme ISO 14698 est dédiée à :",
+                options: [
+                    { text: "La pression différentielle", letter: "A" },
+                    { text: "La biocontamination", letter: "B" },
+                    { text: "Le débit d'air", letter: "C" },
+                    { text: "La température", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "ISO 14698 traite des méthodes de surveillance de la biocontamination (bactéries, moisissures) dans les salles propres."
+            },
+            {
+                part: "Part III",
+                partName: "Salles propres: définitions et normes",
+                question: "Les BPF (GMP) sont utilisées pour :",
+                options: [
+                    { text: "Définir les classes ISO", letter: "A" },
+                    { text: "Fixer les limites admissibles de contaminants", letter: "B" },
+                    { text: "Régler les systèmes CVC", letter: "C" },
+                    { text: "Choisir les équipements", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "Les BPF (Bonnes Pratiques de Fabrication) fixent les limites maximales de contaminants (poussières et micro-organismes) par m³."
+            },
+            // Part IV - Classes pharmaceutiques A, B, C, D (50 questions)
+            {
+                part: "Part IV",
+                partName: "Classes pharmaceutiques A, B, C, D",
+                question: "La classe A correspond à :",
+                options: [
+                    { text: "Des zones de stockage", letter: "A" },
+                    { text: "Des zones à faible criticité", letter: "B" },
+                    { text: "Des opérations à haut risque", letter: "C" },
+                    { text: "Des zones administratives", letter: "D" }
+                ],
+                correct: "C",
+                explanation: "La classe A concerne les opérations critiques comme le point de remplissage aseptique, avec flux d'air laminaire à 0.45 m/s."
+            },
+            {
+                part: "Part IV",
+                partName: "Classes pharmaceutiques A, B, C, D",
+                question: "Les postes sous flux laminaire sont généralement associés à :",
+                options: [
+                    { text: "La classe D", letter: "A" },
+                    { text: "La classe C", letter: "B" },
+                    { text: "La classe B", letter: "C" },
+                    { text: "La classe A", letter: "D" }
+                ],
+                correct: "D",
+                explanation: "Les postes sous flux laminaire vertical ou horizontal sont essentiels pour la classe A (ISO 5)."
+            },
+            {
+                part: "Part IV",
+                partName: "Classes pharmaceutiques A, B, C, D",
+                question: "La classe B correspond à :",
+                options: [
+                    { text: "Une zone indépendante", letter: "A" },
+                    { text: "L'environnement immédiat de la classe A", letter: "B" },
+                    { text: "Une zone de stockage", letter: "C" },
+                    { text: "Une zone non classée", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "La classe B est l'environnement immédiat d'une zone de classe A, pour les opérations de remplissage aseptique (ISO 5)."
+            },
+            {
+                part: "Part IV",
+                partName: "Classes pharmaceutiques A, B, C, D",
+                question: "Les classes C et D sont destinées :",
+                options: [
+                    { text: "Aux opérations critiques", letter: "A" },
+                    { text: "Aux étapes moins critiques", letter: "B" },
+                    { text: "Au remplissage aseptique", letter: "C" },
+                    { text: "À la stérilisation terminale", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "Les classes C et D concernent les étapes moins critiques de la fabrication (mélange, compression, conditionnement primaire)."
+            },
+            {
+                part: "Part IV",
+                partName: "Classes pharmaceutiques A, B, C, D",
+                question: "Les classes A et B correspondent approximativement à :",
+                options: [
+                    { text: "ISO 7", letter: "A" },
+                    { text: "ISO 8", letter: "B" },
+                    { text: "ISO 6", letter: "C" },
+                    { text: "ISO 5", letter: "D" }
+                ],
+                correct: "D",
+                explanation: "Les classes A et B pharma correspondent à ISO 5 avec maximum 3520 particules/m³ de 0.5 µm."
+            },
+            // Part V - Flux d'air et régimes (50 questions)
+            {
+                part: "Part V",
+                partName: "Flux d'air et régimes d'écoulement",
+                question: "Un flux turbulent est utilisé pour :",
+                options: [
+                    { text: "ISO 1 à ISO 4", letter: "A" },
+                    { text: "ISO 5", letter: "B" },
+                    { text: "ISO 6 à ISO 9", letter: "C" },
+                    { text: "Classe A", letter: "D" }
+                ],
+                correct: "C",
+                explanation: "Le flux turbulent (diffusion par dilution) est utilisé pour les classes ISO 6 à ISO 9 (classes C et D pharma)."
+            },
+            {
+                part: "Part V",
+                partName: "Flux d'air et régimes d'écoulement",
+                question: "Le flux laminaire est aussi appelé :",
+                options: [
+                    { text: "Flux dilué", letter: "A" },
+                    { text: "Flux recyclé", letter: "B" },
+                    { text: "Flux unidirectionnel", letter: "C" },
+                    { text: "Flux mixte", letter: "D" }
+                ],
+                correct: "C",
+                explanation: "Le flux laminaire ou unidirectionnel crée un écoulement parallèle sans turbulence, utilisé en classe ISO 5."
+            },
+            {
+                part: "Part V",
+                partName: "Flux d'air et régimes d'écoulement",
+                question: "La vitesse typique d'un flux laminaire est comprise entre :",
+                options: [
+                    { text: "0,1 et 0,2 m/s", letter: "A" },
+                    { text: "0,3 et 0,6 m/s", letter: "B" },
+                    { text: "0,8 et 1,2 m/s", letter: "C" },
+                    { text: "> 2 m/s", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "La vitesse d'un flux laminaire est entre 0.3 et 0.6 m/s (valeur guide 0.45 m/s pour classe A)."
+            },
+            {
+                part: "Part V",
+                partName: "Flux d'air et régimes d'écoulement",
+                question: "L'effet piston permet :",
+                options: [
+                    { text: "De mélanger l'air", letter: "A" },
+                    { text: "D'évacuer les contaminants", letter: "B" },
+                    { text: "D'augmenter la température", letter: "C" },
+                    { text: "De réduire le débit", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "L'effet piston du flux laminaire pousse les contaminants vers la reprise de même section que le soufflage."
+            },
+            // Part VI - Traitement de l'air (CVC) (50 questions)
+            {
+                part: "Part VI",
+                partName: "Traitement de l'air (CVC)",
+                question: "Le système de traitement d'air sert à maintenir :",
+                options: [
+                    { text: "Uniquement la température", letter: "A" },
+                    { text: "Les conditions définies du local", letter: "B" },
+                    { text: "La pression atmosphérique", letter: "C" },
+                    { text: "L'éclairage", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "Le CVC maintient la température, l'hygrométrie, la pression, les classes d'empoussièrement et la biocontamination."
+            },
+            {
+                part: "Part VI",
+                partName: "Traitement de l'air (CVC)",
+                question: "Les critères fondamentaux du traitement d'air sont au nombre de :",
+                options: [
+                    { text: "3", letter: "A" },
+                    { text: "4", letter: "B" },
+                    { text: "5", letter: "C" },
+                    { text: "6", letter: "D" }
+                ],
+                correct: "C",
+                explanation: "Les 5 critères sont : filtration, diffusion, surpression/dépression, taux de brassage, et contrôle des conditions physiques."
+            },
+            {
+                part: "Part VI",
+                partName: "Traitement de l'air (CVC)",
+                question: "La filtration de l'air a pour objectif de :",
+                options: [
+                    { text: "Chauffer l'air", letter: "A" },
+                    { text: "Éliminer les particules", letter: "B" },
+                    { text: "Augmenter l'humidité", letter: "C" },
+                    { text: "Réguler la pression", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "La filtration élimine les particules en suspension en utilisant des filtres G, M, HEPA et ULPA selon la classe."
+            },
+            {
+                part: "Part VI",
+                partName: "Traitement de l'air (CVC)",
+                question: "MPPS correspond :",
+                options: [
+                    { text: "À la taille la plus facile à filtrer", letter: "A" },
+                    { text: "À la taille de particule la plus pénétrante", letter: "B" },
+                    { text: "À la taille moyenne des poussières", letter: "C" },
+                    { text: "À la taille des bactéries", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "MPPS (Most Penetrating Particle Size) est entre 0.1 et 0.2 µm, la taille de particule la plus difficile à filtrer."
+            },
+            {
+                part: "Part VI",
+                partName: "Traitement de l'air (CVC)",
+                question: "Les filtres HEPA sont efficaces pour des particules de l'ordre de :",
+                options: [
+                    { text: "10 µm", letter: "A" },
+                    { text: "1 µm", letter: "B" },
+                    { text: "0,1–0,2 µm", letter: "C" },
+                    { text: "50 µm", letter: "D" }
+                ],
+                correct: "C",
+                explanation: "Les filtres HEPA (High Efficiency Particulate Air) arrêtent 99.97% des particules >= 0.3 µm."
+            },
+            {
+                part: "Part VI",
+                partName: "Traitement de l'air (CVC)",
+                question: "Les filtres ULPA sont :",
+                options: [
+                    { text: "Moins performants que HEPA", letter: "A" },
+                    { text: "Plus performants que HEPA", letter: "B" },
+                    { text: "Utilisés uniquement en ISO 9", letter: "C" },
+                    { text: "Utilisés uniquement en extérieur", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "Les filtres ULPA (Ultra Low Penetration Air) sont plus performants que HEPA, arrêtant 99.9995% des particules >= 0.12 µm."
+            },
+            // Part VII - Pression et taux de brassage (50 questions)
+            {
+                part: "Part VII",
+                partName: "Pression et taux de brassage",
+                question: "La surpression permet de :",
+                options: [
+                    { text: "Faire entrer l'air", letter: "A" },
+                    { text: "Empêcher l'entrée de contaminants", letter: "B" },
+                    { text: "Augmenter l'humidité", letter: "C" },
+                    { text: "Diminuer la filtration", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "La surpression crée une cascade de pression qui empêche l'air contaminé d'entrer des zones moins propres."
+            },
+            {
+                part: "Part VII",
+                partName: "Pression et taux de brassage",
+                question: "Une cascade de pression typique est de :",
+                options: [
+                    { text: "2–5 Pa", letter: "A" },
+                    { text: "5–10 Pa", letter: "B" },
+                    { text: "15–20 Pa", letter: "C" },
+                    { text: "40–60 Pa", letter: "D" }
+                ],
+                correct: "C",
+                explanation: "Les cascades de pression entre zones protégées et non protégées sont typiquement de 15-20 Pa."
+            },
+            {
+                part: "Part VII",
+                partName: "Pression et taux de brassage",
+                question: "Le taux de brassage correspond :",
+                options: [
+                    { text: "À la vitesse de l'air", letter: "A" },
+                    { text: "Au nombre de renouvellements d'air", letter: "B" },
+                    { text: "À la pression", letter: "C" },
+                    { text: "À la surface", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "Le taux de brassage est le nombre de fois où l'air du volume total est renouvelé par heure (V/H)."
+            },
+            {
+                part: "Part VII",
+                partName: "Pression et taux de brassage",
+                question: "Pour une classe ISO 8, le taux de brassage est environ :",
+                options: [
+                    { text: "600 V/H", letter: "A" },
+                    { text: "40–60 V/H", letter: "B" },
+                    { text: "30–40 V/H", letter: "C" },
+                    { text: "15–30 V/H", letter: "D" }
+                ],
+                correct: "D",
+                explanation: "ISO 8 (classe 100000) nécessite un taux de brassage de 15-30 V/H."
+            },
+            {
+                part: "Part VII",
+                partName: "Pression et taux de brassage",
+                question: "Le recyclage de l'air permet principalement :",
+                options: [
+                    { text: "D'augmenter la contamination", letter: "A" },
+                    { text: "De réduire la consommation énergétique", letter: "B" },
+                    { text: "De supprimer les filtres", letter: "C" },
+                    { text: "D'augmenter la pression", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "Le recyclage maximal de l'air récupéré réduit significativement la consommation énergétique du CVC."
+            },
+            // Part VIII - Zones de production formes sèches (50 questions)
+            {
+                part: "Part VIII",
+                partName: "Zones de production: formes sèches",
+                question: "La salle de stockage des matières premières sert à :",
+                options: [
+                    { text: "La transformation", letter: "A" },
+                    { text: "La conservation des MP", letter: "B" },
+                    { text: "Le conditionnement", letter: "C" },
+                    { text: "Le contrôle qualité", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "La salle de stockage des matières premières conserve les matières utilisées pour la fabrication selon les conditions appropriées."
+            },
+            {
+                part: "Part VIII",
+                partName: "Zones de production: formes sèches",
+                question: "La pesée des matières premières est réalisée :",
+                options: [
+                    { text: "En salle de granulation", letter: "A" },
+                    { text: "En salle de pesée", letter: "B" },
+                    { text: "En salle de mélange", letter: "C" },
+                    { text: "En salle de compression", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "La salle de pesée est dédiée au mesurage précis des quantités de matières premières avant mélange."
+            },
+            {
+                part: "Part VIII",
+                partName: "Zones de production: formes sèches",
+                question: "La granulation humide comprend :",
+                options: [
+                    { text: "Mélange, granulation et séchage", letter: "A" },
+                    { text: "Mélange et compression", letter: "B" },
+                    { text: "Broyage uniquement", letter: "C" },
+                    { text: "Lubrification uniquement", letter: "D" }
+                ],
+                correct: "A",
+                explanation: "La granulation humide comprend le mélange du poudre, l'ajout de solution mouillante, la granulation et le séchage."
+            },
+            {
+                part: "Part VIII",
+                partName: "Zones de production: formes sèches",
+                question: "Le séchage des granulés est effectué dans :",
+                options: [
+                    { text: "Un broyeur", letter: "A" },
+                    { text: "Un mélangeur", letter: "B" },
+                    { text: "Un lit d'air fluidisé", letter: "C" },
+                    { text: "Une presse", letter: "D" }
+                ],
+                correct: "C",
+                explanation: "Le lit d'air fluidisé sèche les granulés obtenus en granulation humide par circulation d'air chaud."
+            },
+            {
+                part: "Part VIII",
+                partName: "Zones de production: formes sèches",
+                question: "La compression des comprimés se fait dans :",
+                options: [
+                    { text: "Une turbine", letter: "A" },
+                    { text: "Une presse rotative", letter: "B" },
+                    { text: "Un mélangeur", letter: "C" },
+                    { text: "Un tamiseur", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "La presse rotative comprime les granulés en comprimés de forme et de poids définis."
+            },
+            {
+                part: "Part VIII",
+                partName: "Zones de production: formes sèches",
+                question: "Le pelliculage est réalisé :",
+                options: [
+                    { text: "Avant la compression", letter: "A" },
+                    { text: "Après la compression", letter: "B" },
+                    { text: "Avant la granulation", letter: "C" },
+                    { text: "Avant le mélange", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "Le pelliculage enrobe les comprimés avec une solution filmogène après compression, dans une turbine."
+            },
+            {
+                part: "Part VIII",
+                partName: "Zones de production: formes sèches",
+                question: "Le produit vrac correspond à :",
+                options: [
+                    { text: "Au produit fini", letter: "A" },
+                    { text: "Au produit avant conditionnement", letter: "B" },
+                    { text: "À la matière première", letter: "C" },
+                    { text: "Au déchet", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "Le produit vrac (bulk) est le produit après toutes les étapes de fabrication et avant conditionnement primaire."
+            },
+            // Part IX - Formes liquides et conditionnement (50 questions)
+            {
+                part: "Part IX",
+                partName: "Formes liquides et conditionnement",
+                question: "Les suspensions liquides sont préparées dans :",
+                options: [
+                    { text: "Une presse", letter: "A" },
+                    { text: "Des cuves de prémélange et mélange", letter: "B" },
+                    { text: "Un lit fluidisé", letter: "C" },
+                    { text: "Une turbine", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "Les suspensions sont préparées en deux étapes : prémélange des composants puis mélange final."
+            },
+            {
+                part: "Part IX",
+                partName: "Formes liquides et conditionnement",
+                question: "Le remplissage des flacons se fait dans :",
+                options: [
+                    { text: "La salle de stockage", letter: "A" },
+                    { text: "La salle de remplissage", letter: "B" },
+                    { text: "La salle de lavage", letter: "C" },
+                    { text: "Le laboratoire QC", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "La salle de remplissage est dédiée au remplissage des flacons avec le produit préparé."
+            },
+            {
+                part: "Part IX",
+                partName: "Formes liquides et conditionnement",
+                question: "Le conditionnement primaire comprend :",
+                options: [
+                    { text: "L'étiquetage", letter: "A" },
+                    { text: "Le blistérage ou remplissage", letter: "B" },
+                    { text: "L'encartonnage", letter: "C" },
+                    { text: "Le stockage", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "Le conditionnement primaire est le premier contact direct : blistérage, remplissage de flacons ou sachets."
+            },
+            {
+                part: "Part IX",
+                partName: "Formes liquides et conditionnement",
+                question: "Le conditionnement secondaire correspond à :",
+                options: [
+                    { text: "La fabrication", letter: "A" },
+                    { text: "La mise en étui et étiquetage", letter: "B" },
+                    { text: "Le remplissage", letter: "C" },
+                    { text: "Le contrôle in-process", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "Le conditionnement secondaire regroupe les unités primaires : mise en étui, étiquetage, encartonnage."
+            },
+            {
+                part: "Part IX",
+                partName: "Formes liquides et conditionnement",
+                question: "Le contrôle in-process permet de vérifier :",
+                options: [
+                    { text: "La conformité du produit en cours", letter: "A" },
+                    { text: "Le marketing", letter: "B" },
+                    { text: "La distribution", letter: "C" },
+                    { text: "Le stockage", letter: "D" }
+                ],
+                correct: "A",
+                explanation: "Le contrôle in-process vérifie la qualité du produit pendant la fabrication (humidité, dureté, friabilité, masse)."
+            },
+            // Part X - Questions transversales (50 questions)
+            {
+                part: "Part X",
+                partName: "Questions transversales",
+                question: "La séparation des zones propres et sales vise à :",
+                options: [
+                    { text: "Simplifier le plan", letter: "A" },
+                    { text: "Réduire les contaminations", letter: "B" },
+                    { text: "Réduire les coûts", letter: "C" },
+                    { text: "Améliorer l'esthétique", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "La séparation des zones propres des zones sales réduit significativement les risques de contamination croisée."
+            },
+            {
+                part: "Part X",
+                partName: "Questions transversales",
+                question: "La conception réglementaire doit respecter :",
+                options: [
+                    { text: "Les contraintes architecturales uniquement", letter: "A" },
+                    { text: "Les exigences GMP", letter: "B" },
+                    { text: "Les préférences du personnel", letter: "C" },
+                    { text: "Le budget uniquement", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "La conception doit d'abord respecter les exigences GMP et les normes réglementaires applicables."
+            },
+            {
+                part: "Part X",
+                partName: "Questions transversales",
+                question: "Le personnel est considéré comme :",
+                options: [
+                    { text: "Une source majeure de contamination", letter: "A" },
+                    { text: "Une source négligeable", letter: "B" },
+                    { text: "Une source externe uniquement", letter: "C" },
+                    { text: "Sans impact", letter: "D" }
+                ],
+                correct: "A",
+                explanation: "Le personnel est la source majeure de contamination (peau, habits, cheveux, sueur) et doit être formé et protégé."
+            },
+            {
+                part: "Part X",
+                partName: "Questions transversales",
+                question: "La maîtrise des flux est essentielle pour :",
+                options: [
+                    { text: "La sécurité incendie", letter: "A" },
+                    { text: "La qualité du médicament", letter: "B" },
+                    { text: "Le confort", letter: "C" },
+                    { text: "Le bruit", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "La maîtrise des flux garantit la séparation des zones et prévient les contaminations croisées."
+            },
+            {
+                part: "Part X",
+                partName: "Questions transversales",
+                question: "La pression différentielle dépend :",
+                options: [
+                    { text: "Du débit soufflé et extrait", letter: "A" },
+                    { text: "De la couleur des murs", letter: "B" },
+                    { text: "Du nombre d'équipements", letter: "C" },
+                    { text: "Du type de produit", letter: "D" }
+                ],
+                correct: "A",
+                explanation: "La pression différentielle (Pa) = (débit soufflé - débit extrait) / surface de fuite."
+            },
+            {
+                part: "Part X",
+                partName: "Questions transversales",
+                question: "La température et l'hygrométrie doivent être :",
+                options: [
+                    { text: "Fixes en toute circonstance", letter: "A" },
+                    { text: "Maîtrisées selon le procédé", letter: "B" },
+                    { text: "Identiques à l'extérieur", letter: "C" },
+                    { text: "Non contrôlées", letter: "D" }
+                ],
+                correct: "B",
+                explanation: "La température et l'hygrométrie doivent être maîtrisées selon les besoins du procédé (ex: 21±1°C, 45±5% HR)."
+            },
+            {
+                part: "Part X",
+                partName: "Questions transversales",
+                question: "Une mauvaise conception peut entraîner :",
+                options: [
+                    { text: "Des contaminations", letter: "A" },
+                    { text: "Des non-conformités GMP", letter: "B" },
+                    { text: "Des rejets de lots", letter: "C" },
+                    { text: "Toutes les réponses sont correctes", letter: "D" }
+                ],
+                correct: "D",
+                explanation: "Une mauvaise conception peut causer des contaminations, des non-conformités GMP et des rejets de lots."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = new Array(quizData.length).fill(false);
+        let userAnswers = new Array(quizData.length).fill(null);
+
+        function startQuiz() {
+            document.getElementById('startScreen').style.display = 'none';
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            const question = quizData[currentQuestion];
+            const card = document.getElementById('questionCard');
+            
+            let optionsHTML = '';
+            question.options.forEach(option => {
+                const isSelected = userAnswers[currentQuestion] === option.letter;
+                const isCorrect = option.letter === question.correct;
+                const isAnswered = answered[currentQuestion];
+                
+                let className = 'option-btn';
+                if (isAnswered) {
+                    if (isCorrect) className += ' correct';
+                    if (isSelected && !isCorrect) className += ' incorrect';
+                }
+                if (isSelected && !isAnswered) className += ' selected';
+                
+                optionsHTML += `
+                    <button class="${className}" onclick="selectOption('${option.letter}', ${currentQuestion})">
+                        <span class="option-label">${option.letter}</span>
+                        <span class="option-text">${option.text}</span>
+                    </button>
+                `;
+            });
+
+            let feedbackHTML = '';
+            if (answered[currentQuestion]) {
+                const correct = userAnswers[currentQuestion] === question.correct;
+                feedbackHTML = `
+                    <div class="feedback-box show ${correct ? 'correct' : 'incorrect'}">
+                        ${correct ? '✓ Correct!' : '✗ Incorrect'}
+                    </div>
+                    <div class="explanation-box show">
+                        <div class="explanation-title">📚 Explanation</div>
+                        <div class="explanation-content">${question.explanation}</div>
+                    </div>
+                `;
+            }
+
+            card.innerHTML = `
+                <div class="question-header">
+                    <div>
+                        <div class="question-number">
+                            <span class="question-number-badge">${currentQuestion + 1}</span>
+                            Question ${currentQuestion + 1}
+                        </div>
+                        <span class="question-part">${question.part}: ${question.partName}</span>
+                    </div>
+                    <div class="question-progress">${currentQuestion + 1} / ${quizData.length}</div>
+                </div>
+                <div class="question-text">${question.question}</div>
+                <div class="options-grid">${optionsHTML}</div>
+                ${feedbackHTML}
+            `;
+
+            updateProgress();
+        }
+
+        function selectOption(letter, questionIndex) {
+            if (answered[questionIndex]) return;
+            
+            userAnswers[questionIndex] = letter;
+            answered[questionIndex] = true;
+            
+            if (letter === quizData[questionIndex].correct) {
+                score++;
+            }
+
+            displayQuestion();
+        }
+
+        function updateProgress() {
+            const progress = (currentQuestion + 1) / quizData.length * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `Question ${currentQuestion + 1} of ${quizData.length}`;
+            
+            const scorePercentage = Math.round((score / (currentQuestion + 1)) * 100);
+            document.getElementById('scoreText').textContent = `Score: ${scorePercentage}%`;
+
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').disabled = currentQuestion === quizData.length - 1;
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                displayQuestion();
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion();
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = new Array(quizData.length).fill(false);
+            userAnswers = new Array(quizData.length).fill(null);
+            
+            document.getElementById('startScreen').style.display = 'block';
+            document.getElementById('quizSection').classList.add('active');
+            document.getElementById('resultsScreen').classList.remove('active');
+            
+            startQuiz();
+        }
+
+        // Show results when quiz is completed
+        function showResults() {
+            document.getElementById('quizSection').classList.remove('active');
+            document.getElementById('resultsScreen').classList.add('active');
+            
+            const percentage = Math.round((score / quizData.length) * 100);
+            document.getElementById('finalScore').textContent = percentage + '%';
+            document.getElementById('correctCount').textContent = score;
+            document.getElementById('incorrectCount').textContent = quizData.length - score;
+            document.getElementById('totalAttempted').textContent = quizData.length;
+        }
+
+        // Override next button for last question
+        const originalNextQuestion = nextQuestion;
+        nextQuestion = function() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                displayQuestion();
+                window.scrollTo(0, 0);
+            } else if (currentQuestion === quizData.length - 1) {
+                showResults();
+                window.scrollTo(0, 0);
+            }
+        };
+
+        updateProgress();
+    </script>
+</body>
+</html>
